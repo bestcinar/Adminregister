@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sahip Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Segoe UI,Arial;
+  background:linear-gradient(135deg,#020617,#0f172a);
+  color:#e5e7eb;
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:25px;
+}
+.card{
+  background:rgba(255,255,255,.06);
+  border-radius:14px;
+  padding:20px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+h2,h3{margin:0 0 15px}
+input,button{
+  width:100%;
+  height:44px;
+  border-radius:8px;
+  border:none;
+  padding:0 12px;
+  font-size:14px;
+}
+input{background:#020617;color:white}
+button{
+  font-weight:600;
+  cursor:pointer;
+  color:white;
+}
+button:hover{opacity:.9}
+.hidden{display:none}
+.alert{
+  background:#16a34a;
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+.rank{
+  color:#ef4444;
+  font-weight:800;
+  margin-top:5px;
+}
+.code{
+  background:#020617;
+  text-align:center;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+.footer{
+  position:fixed;
+  bottom:10px;
+  right:15px;
+  opacity:.6;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div class="card" id="loginBox" style="max-width:400px;margin:auto">
+<h2>🔐 Sahip Giriş</h2>
+<input id="username" placeholder="Kullanıcı adı">
+<input type="password" id="password" placeholder="Şifre">
+<button style="background:#dc2626" onclick="login()">Giriş Yap</button>
+<p id="error" style="color:#f87171;margin-top:10px"></p>
+</div>
+
+<!-- PANEL -->
+<div class="hidden" id="panel">
+
+<div class="alert">
+👋 Hoş geldin Sahip
+<div class="rank">Rütbe : SAHİP</div>
+</div>
+
+<div class="grid">
+
+<!-- SAYFALAR -->
+<div class="card">
+<h3>📍 Sayfalar</h3>
+<button style="background:#6366f1" onclick="goRegister()">Register</button>
+<button style="background:#334155" onclick="goLogin()">Login</button>
+</div>
+
+<!-- REFERANS -->
+<div class="card">
+<h3>🎟️ Referans Kodu Oluştur</h3>
+
+<button style="background:#22c55e" onclick="createCode('FREE')">Free Kullanıcı</button>
+<button style="background:#9333ea" onclick="createCode('VIP')">VIP Kullanıcı</button>
+<button style="background:#2563eb" onclick="createCode('ADMIN')">Admin</button>
+<button style="background:#dc2626" onclick="createCode('SAHIP')">Sahip</button>
+
+<input id="refCode" class="code" readonly placeholder="Referans kodu burada oluşur">
+</div>
+
+</div>
+</div>
+</div>
+
+<div class="footer">Tasarımcı: Muhammet Çınar</div>
+
+<script>
+function login(){
+  const u=document.getElementById("username").value;
+  const p=document.getElementById("password").value;
+  if(u==="bestcinar" && p==="4575"){
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("panel").classList.remove("hidden");
+  }else{
+    document.getElementById("error").innerText="Hatalı giriş";
+  }
+}
+
+function createCode(type){
+  const code =
+    type + "-" +
+    Math.random().toString(36).substr(2,4).toUpperCase() +
+    "-" +
+    Math.random().toString(36).substr(2,3).toUpperCase();
+
+  document.getElementById("refCode").value = code;
+
+  const list = JSON.parse(localStorage.refCodes || "[]");
+  list.push({type,code,date:new Date().toLocaleString()});
+  localStorage.refCodes = JSON.stringify(list);
+}
+
+function goRegister(){
+  window.location.href="/adminregister";
+}
+function goLogin(){
+  window.location.href="/login";
+}
+</script>
+
+</body>
+</html>
